@@ -1,0 +1,55 @@
+﻿@model GuitarShop.Models.ProductListViewModel
+
+
+<div class="row">
+    <div class="col-3">
+        <div class="list-group">
+
+            <!-- Step 9: Use CheckActiveCategory for "All" -->
+            <a asp-controller="Product"
+               asp-action="List"
+               asp-route-id="All"
+               class="list-group-item @Model.CheckActiveCategory("All")">
+                All
+            </a>
+
+            <!-- Step 10 + 11: Categories from Model.Categories + active via CheckActiveCategory -->
+            @foreach (var c in Model.Categories)
+            {
+                <a asp-controller="Product"
+                   asp-action="List"
+                   asp-route-id="@c.Name"
+                   class="list-group-item @Model.CheckActiveCategory(c.Name)">
+                    @c.Name
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="col-9">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th class="text-end">Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Step 12: Products from Model.Products -->
+                @foreach (var p in Model.Products)
+                {
+                    <tr>
+                        <td>
+                            <a asp-controller="Product"
+                               asp-action="Details"
+                               asp-route-id="@p.ProductID">
+                                @p.Name
+                            </a>
+                        </td>
+                        <td class="text-end">@p.Price.ToString("c")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
